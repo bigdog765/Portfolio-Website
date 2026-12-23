@@ -1,33 +1,52 @@
 .work-experience {
-  background: linear-gradient(hsl(166deg 20% 36%) 28rem, transparent 50rem), var(--page-gradient);
+  background: linear-gradient(hsl(166deg 20% 36%) 44%, transparent 60%), var(--page-gradient);
 }
 
 .work-experience .page-content {
   position: relative;
 }
 
+.work-experience section + section {
+  margin-top: var(--section-gap);
+}
+
 .work-intro {
-  display: grid;
-  grid-template-columns: 1fr 30%;
-  align-items: center;
-  gap: var(--page-spacing);
-  margin-bottom: var(--page-spacing);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   color: white;
   font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
 }
 
-.work-intro p {
-  margin-block: 1rem 0.75rem;
-  max-width: 65ch;
+.work-role {
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
 }
 
-.work-intro a {
+.work-summary {
+  margin-top: 1rem;
+  max-width: 71ch;
+}
+
+.work-experience .project-picture img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.versa-intro {
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  align-items: center;
+  gap: var(--page-spacing);
+}
+
+.versa-intro a {
   display: inline-block;
+  margin-top: 0.75rem;
   padding-block: 0.25rem;
   font-weight: 600;
 }
 
-.work-intro a:hover {
+.versa-intro a:hover {
   text-decoration-thickness: 0.15em;
 }
 
@@ -36,12 +55,18 @@
 }
 
 @media (max-width: 48rem) {
-  .work-intro {
+  .versa-intro {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .work-intro img {
+  .versa-intro img {
     justify-self: center;
     width: min(75%, 18rem);
+  }
+}
+
+@media (max-width: 42rem) {
+  .work-intro p:not(.work-summary) {
+    text-align: center;
   }
 }

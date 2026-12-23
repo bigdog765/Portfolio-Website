@@ -1,0 +1,55 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Manrope:wght@400;600;700&family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
+<style>
+  #portfolio-type-preview .samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:12px; }
+  #portfolio-type-preview .specimen { border:1px solid var(--border); background:var(--card); color:var(--card-foreground); border-radius:14px; padding:18px; min-width:0; }
+  #portfolio-type-preview .meta { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-bottom:15px; }
+  #portfolio-type-preview .font-name { font-weight:600; font-size:13px; }
+  #portfolio-type-preview .character { color:var(--muted-foreground); font-size:12px; }
+  #portfolio-type-preview .sample { font-family:var(--sample-font),sans-serif; }
+  #portfolio-type-preview .hero { font-size:clamp(25px,4.6vw,32px); font-weight:700; line-height:1.16; letter-spacing:-0.025em; margin:0 0 8px; }
+  #portfolio-type-preview .role { color:var(--muted-foreground); font-size:14px; line-height:1.5; font-weight:400; margin:0 0 14px; }
+  #portfolio-type-preview .detail { font-size:12px; font-weight:600; border-top:1px solid var(--border); padding-top:10px; margin:0; }
+  #portfolio-type-preview .note { color:var(--muted-foreground); font-size:12px; margin-top:10px; }
+</style>
+<div id="portfolio-type-preview">
+  <div class="samples">
+    <div class="specimen" style="--sample-font:'Manrope'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Manrope" target="_blank" rel="noopener">Manrope</a><span class="character">Clean &amp; polished</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+    <div class="specimen" style="--sample-font:'Geist'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Geist" target="_blank" rel="noopener">Geist</a><span class="character">Minimal &amp; technical</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+    <div class="specimen" style="--sample-font:'Space Grotesk'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener">Space Grotesk</a><span class="character">Distinctive &amp; futuristic</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+    <div class="specimen" style="--sample-font:'Plus Jakarta Sans'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank" rel="noopener">Plus Jakarta Sans</a><span class="character">Refined &amp; friendly</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+    <div class="specimen" style="--sample-font:'Outfit'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Outfit" target="_blank" rel="noopener">Outfit</a><span class="character">Geometric &amp; approachable</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+    <div class="specimen" style="--sample-font:'Sora'">
+      <div class="meta"><a class="font-name" href="https://fonts.google.com/specimen/Sora" target="_blank" rel="noopener">Sora</a><span class="character">Bold &amp; digital</span></div>
+      <div class="sample"><p class="hero">Aidan Van Gessel</p><p class="role">Software &amp; Data Engineer</p><p class="detail">Selected Projects &nbsp; / &nbsp; About Me</p></div>
+    </div>
+  </div>
+  <p class="note" id="portfolio-font-status" hidden>Some preview fonts could not load. Select a font name to see its official specimen.</p>
+</div>
+<script>
+  (async () => {
+    const root = document.getElementById('portfolio-type-preview');
+    const status = root.querySelector('#portfolio-font-status');
+    const families = ['Manrope','Geist','Space Grotesk','Plus Jakarta Sans','Outfit','Sora'];
+    if (!document.fonts) return;
+    try {
+      await document.fonts.ready;
+      const results = await Promise.allSettled(families.map(f => document.fonts.load(`700 32px "${f}"`)));
+      status.hidden = results.every(r => r.status === 'fulfilled' && r.value.length > 0);
+    } catch { status.hidden = false; }
+  })();
+</script>

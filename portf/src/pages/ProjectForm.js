@@ -2,7 +2,7 @@ import React from 'react';
 import './ProjectForm.css';
 import RenderModel from '../RenderModel.tsx';
 
-function ProjectForm({ title, imgUrl, alt, subtitle, desc, link, switchDirection, heading: Heading = 'h3' }) {
+function ProjectForm({ title, imgUrl, alt, imagePosition, subtitle, desc, link, switchDirection, heading: Heading = 'h3' }) {
   return (
     <article className={switchDirection ? 'projectform reverse' : 'projectform'}>
       <div className="project-media">
@@ -12,7 +12,7 @@ function ProjectForm({ title, imgUrl, alt, subtitle, desc, link, switchDirection
           {imgUrl.endsWith('.glb') ? (
             <RenderModel modelPaths={[imgUrl]} label={alt} />
           ) : (
-            <img src={imgUrl} alt={alt} loading="lazy" />
+            <img src={imgUrl} alt={alt} loading="lazy" style={{ objectPosition: imagePosition }} />
           )}
         </div>
       </div>
