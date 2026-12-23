@@ -3,16 +3,15 @@ import "./Resume.css";
 
 const Resume = () => {
   return (
-    <div className="resume-background">
-      <div className="container">
-        <h1>Aidan Van Gessel</h1>
-        <p>
-          <strong>Data Engineer @ Versaware Technologies | Backend Software</strong>
-        </p>
-        <p>Oxford, Michigan</p>
+    <main id="main" tabIndex={-1} className="resume-background">
+      <article className="resume">
+        <header>
+          <h1>Aidan Van Gessel</h1>
+          <p><strong>Data Engineer @ Versaware Technologies | Backend Software</strong></p>
+          <p>Oxford, Michigan</p>
+        </header>
 
-
-        <div className="section about">
+        <section>
           <h2>About</h2>
           <ul>
             <li>
@@ -21,8 +20,7 @@ const Resume = () => {
             </li>
             <li>
               Proficient in backend frameworks and data pipeline architecture, including
-              emerging technologies like RAG-based data, vector databases, and machine learning
-              principles.
+              emerging technologies like RAG-based data, vector databases, and machine learning principles.
             </li>
             <li>
               Hands-on experience with the Qt for MCU developer environment, organizing the data
@@ -33,9 +31,9 @@ const Resume = () => {
               and NoSQL along with vector databases.
             </li>
           </ul>
-        </div>
+        </section>
 
-        <div className="section experience">
+        <section className="experience">
           <h2>Experience</h2>
           <ul>
             <li>
@@ -50,7 +48,10 @@ const Resume = () => {
                 infrastructure. Handled server-side logic to accept HTTP requests, database queries,
                 and API gateways. Managed the database schema to ensure data is inserted, updated,
                 deleted, and transferred when needed. Incorporated emerging AI technologies including
-                RAG-based models and vectorized searching and classification. <br></br>Processed food
+                RAG-based models and vectorized searching and classification.
+              </p>
+              <p>
+                Processed food
                 nutritional data from the USDA database by sanitizing and structuring it for integration
                 into our proprietary database. Developed an AI-driven recipe generation tool by
                 leveraging accurate nutritional data and extensive software testing.
@@ -80,9 +81,9 @@ const Resume = () => {
               <strong>Dairy Queen - Crew Member (Apr 2020 - Apr 2021)</strong>
             </li>
           </ul>
-        </div>
+        </section>
 
-        <div className="section education">
+        <section className="education">
           <h2>Education</h2>
           <p>
             <strong>Wayne State University</strong> - Bachelor of Science in Computer Science (Aug
@@ -94,25 +95,25 @@ const Resume = () => {
           <p>
             Activities: Society of Computer Developers, Club Tennis, Chess Club, Hackathons
           </p>
-        </div>
+        </section>
 
-        <div className="section skills">
+        <section className="skills">
           <h2>Skills</h2>
           <p>
             Javascript/Typescript, Express, Python, LangChain, GCP, Vector Databases, NoSQL, Startups,
             Leadership, Integration, Data Analysis, C++, C#, C, WebGL, Unity, Blender, Vulkan
           </p>
-        </div>
+        </section>
 
-        <div className="section honors">
+        <section className="honors">
           <h2>Honors &amp; Awards</h2>
           <p>
             Dean's List (Winter &amp; Fall 2021, Winter &amp; Fall 2022, Winter 2023) - Wayne State
             Engineering
           </p>
-        </div>
+        </section>
 
-        <div className="section organizations">
+        <section className="organizations">
           <h2>Organizations</h2>
           <p>
             <strong>Society of Computer Developers</strong> - Member (Sep 2021 - Aug 2023)
@@ -128,9 +129,9 @@ const Resume = () => {
             Assisted in distributing, transporting, and organizing food, clothing, and water for
             individuals in need on the streets of Detroit through the Bread of Life group.
           </p>
-        </div>
-      </div>
-    </div>
+        </section>
+      </article>
+    </main>
   );
 };
 

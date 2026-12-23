@@ -1,110 +1,78 @@
+.resume-background {
+  padding: var(--page-spacing) var(--gutter);
+  background: var(--page-gradient);
+}
 
-  
-  .container {
-    max-width: 800px; /* Standard resume width */
-    margin: 20px auto; /* Center container and add margin */
-    background-color: white; /* White background for container */
-    padding: 30px; /* Padding inside container */
-    border-radius: 8px; /* Rounded corners for container */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for container */
+.resume {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background-color: white;
+  color: #333;
+  border-radius: 0.5rem;
+  box-shadow: var(--panel-shadow);
+  overflow-wrap: anywhere;
+}
+
+.resume header {
+  text-align: center;
+}
+
+.resume h1 {
+  margin-bottom: 0.25em;
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+}
+
+.resume h2 {
+  font-size: clamp(1.375rem, 3.5vw, 1.8rem);
+  border-bottom: 2px solid #0073e6;
+  padding-bottom: 0.3em;
+  margin-bottom: 0.5em;
+}
+
+.resume section {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.resume ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.resume li + li,
+.resume section p + p {
+  margin-top: 0.5rem;
+}
+
+.resume .experience li + li {
+  margin-top: 1.25rem;
+}
+
+.resume .organizations p + p:has(strong) {
+  margin-top: 1rem;
+}
+
+@media print {
+  .navWrapper, .resume-background, .resume {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    background: white;
+    color: black;
+    box-shadow: none;
   }
-  .resume-background{
-    background-image: linear-gradient(
-      20deg,
-      rgb(17, 104, 115) 17%,
-      hsl(183deg 44% 33%) 34%,
-      hsl(176deg 29% 40%) 51%,
-      hsl(166deg 20% 47%) 68%,
-      rgb(121, 160, 143) 85%,
-      hsl(138deg 15% 62%) 102%,
-      hsl(113deg 15% 69%) 119%,
-      hsl(89deg 18% 74%) 136%,
-      hsl(70deg 21% 79%) 153%,
-      hsl(52deg 32% 86%) 175%
-    );
-    padding: 20PX;
+
+  .resume {
+    font-size: 11pt;
+    line-height: 1.4;
   }
-  h1,
-  h2,
-  h3 {
-    color: #333; /* Heading color */
-    margin-top: 1em;
-    margin-bottom: 0.5em;
+
+  .resume h2 {
+    border-color: black;
+    break-after: avoid;
   }
-  
-  h1 {
-    font-size: 2.5em; /* Main title size */
-    text-align: center; /* Center main title */
-    margin-bottom: 0.5em;
+
+  .resume li, .resume p {
+    break-inside: avoid;
   }
-  
-  h2 {
-    font-size: 1.8em; /* Section title size */
-    border-bottom: 2px solid #0073e6; /* Section underline */
-    padding-bottom: 0.3em;
-  }
-  
-  h3 {
-    font-size: 1.4em; /* Subsection title size */
-    font-weight: bold; /* Bold for subsection titles */
-  }
-  
-  .section {
-    margin-bottom: 20px;
-  }
-  
-  .section p,
-  .section ul {
-    margin: 0.5em 0;
-    max-width: 100%; /* Ensure content fits container */
-    font-size: 1em; /* Standard paragraph size */
-  }
-  
-  .section ul {
-    padding-left: 20px; /* Indent list items */
-  }
-  
-  .section li {
-    margin-bottom: 0.3em; /* Spacing between list items */
-  }
-  
-  .section1 h2 {
-    border-bottom: 1px solid #0073e6; /* Lighter border for section1 */
-    padding-bottom: 0.2em;
-  }
-  
-  .section1 p {
-    margin: 0.3em 0;
-    font-size: 1em;
-  }
-  
-  strong {
-    font-weight: bold; /* Style for strong text */
-  }
-  
-  a {
-    color: #0073e6; /* Link color */
-    text-decoration: none; /* Remove underline from links */
-  }
-  
-  a:hover {
-    text-decoration: underline; /* Underline on hover for links */
-  }
-  
-  /* Media query for print - optimize for printing */
-  @media print {
-    body {
-      background-color: white; /* White background for print */
-      color: black; /* Black text for print */
-      padding: 0; /* No padding for print */
-    }
-    .container {
-      box-shadow: none; /* Remove shadow for print */
-      border: none; /* Remove border for print */
-      margin: 0; /* No margin for print */
-      padding: 0; /* No padding for print */
-    }
-    h2 {
-      border-bottom: 1px solid black; /* Black underline for print */
-    }
-  }
+}

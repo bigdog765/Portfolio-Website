@@ -1,56 +1,91 @@
+.project-list {
+  display: grid;
+  gap: var(--page-spacing);
+}
+
 .projectform {
-    width: 100%; /* Take full width of parent */
-    margin-block: 3rem;
-    background-color: rgba(127, 255, 212, 0.646);
-    border-radius: 10px;
-    padding: 1.5rem; /* Add padding inside form */
-    box-sizing: border-box; /* Include padding in width calculation */
-    display: flex;
-    flex-direction: row; /* Stack form elements vertically */
-    align-items: center; /* Stretch items to fill form width */
-    gap: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Subtle shadow for container */
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background-color: rgb(127 255 212 / 64.6%);
+  border-radius: 0.625rem;
+  box-shadow: var(--panel-shadow);
+}
+
+.projectform.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 45%);
+}
+
+.projectform.reverse .project-media {
+  order: 1;
+}
+
+.project-media :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.project-subtitle {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.project-picture {
+  aspect-ratio: 1;
+  margin-top: 1rem;
+}
+
+.model-fallback {
+  display: grid;
+  place-items: center;
+  border-radius: 0.625rem;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  background: #414a4c;
+  color: white;
+}
+
+.project-picture img,
+.project-picture canvas {
+  width: 100%;
+  border-radius: 0.625rem;
+}
+
+.project-body {
+  color: #333;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.project-body a {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #00468c;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.project-body a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+@media (max-width: 48rem) {
+  .projectform,
   .projectform.reverse {
-    flex-direction: row-reverse; /* Switches the order */
+    grid-template-columns: minmax(0, 1fr);
   }
-  
-  .title {
-    color: black;
-    font-size: 2rem; /* Use rem for title font size */
-    margin-bottom: 0.5rem; /* Spacing below title */
-    
-    font-weight: 600;
+
+  .projectform.reverse .project-media {
+    order: initial;
   }
-  .subtitle{
-    color: black;
-    font-size: 1rem; /* Use rem for title font size */
-    margin-bottom: 1rem; /* Spacing below title */
-    text-align: left;
-    max-width: 400px;
+
+  .project-picture {
+    max-width: 31.25rem;
+    margin-inline: auto;
   }
-  
-  .picture {
-    margin-bottom: 1rem; /* Spacing below picture */
-    max-width: 500px; /* Limit width of picture */
-  }
-  
-  .picture img {
-    max-width: 100%; /* Image takes full width of container */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 10px; /* Optional: Rounded corners for image */
-    display: block; /* Prevent extra space below image */
-  }
-  
-  .project-body {
-    padding: 3%;
-    color: #333; /* Darker color for body text */
-    font-size: 1rem; /* Use rem for body font size */
-    line-height: 1.4; /* Improve readability with line height */
-    flex: 1;
-    align-items: center;
-  }
-  .project-desc.bigger {
-    font-size: 1.8rem; /* Increase font size for description */
-    line-height: 1.6; /* Increase line height for better readability */
-  }
+}

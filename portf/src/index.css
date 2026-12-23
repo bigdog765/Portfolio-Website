@@ -1,26 +1,104 @@
+:root {
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --page-spacing: clamp(1.75rem, 4vw, 3rem);
+  --section-gap: clamp(2rem, 5vw, 4rem);
+  --page-width: 75rem;
+  --nav-color: hsl(176deg 29% 38%);
+  --page-gradient: linear-gradient(
+    20deg,
+    rgb(17, 104, 115) 17%,
+    hsl(183deg 44% 33%) 34%,
+    hsl(176deg 29% 40%) 51%,
+    hsl(166deg 20% 47%) 68%,
+    rgb(121, 160, 143) 85%,
+    hsl(138deg 15% 62%) 102%
+  );
+  --panel-shadow: 0 0 20px rgb(0 0 0 / 10%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1, h2, h3, p {
+  margin: 0;
 }
 
-.navWrapper{
-  position: relative;
-  background-image:linear-gradient(
-        20deg,
-        
-        hsl(166deg 20% 47%) 68%,
-        rgb(121, 160, 143) 85%,
-        hsl(137, 13%, 67%) 97%
-        
-      );
-  padding-bottom: 0px;
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+img, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+.model-viewer,
+.model-viewer canvas {
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:where(a, canvas):focus-visible {
+  outline: 3px solid #14212e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.navWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: linear-gradient(20deg, hsl(166deg 20% 47%) 68%, rgb(121, 160, 143) 85%, hsl(137deg 13% 67%) 97%);
+}
+
+main {
+  flex: 1;
+}
+
+.page-content {
+  width: min(100% - 2 * var(--gutter), var(--page-width));
+  margin-inline: auto;
+  padding-block: var(--page-spacing) var(--section-gap);
+}
+
+.page-title {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  color: white;
+}
+
+@media (max-width: 42rem) {
+  .page-title {
+    text-align: center;
+  }
 }

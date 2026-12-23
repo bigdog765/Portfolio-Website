@@ -1,22 +1,22 @@
 import React from 'react';
-import Icon from '../Icon.tsx';
-import './Contact.css';
 
-const ContactForm: React.FC<{ name: string; icon: any; text: string; color: string, textColor: string }> = ({ name, icon, text, color, textColor }) => {
-    return (
-        <div className="contact-form" style={{ backgroundColor: color }}>
-            <div className="contact-name">
-                <div className="h2-contact" style={{color: textColor}}>{name}</div>
-            </div>
-            {icon ? (
-                icon
-            ) : (
-                <div className="contact-form-text">
-                    {text}
-                </div>
-            )}
-        </div>
-    );
+type ContactProps = {
+  name: string;
+  href: string;
+  icon?: React.ReactNode;
+  text?: string;
 };
+
+const ContactForm = ({ name, href, icon, text }: ContactProps) => (
+  <a
+    className="contact-form"
+    href={href}
+    target={icon ? '_blank' : undefined}
+    rel={icon ? 'noopener noreferrer' : undefined}
+  >
+    <span className="contact-name">{name}</span>
+    {icon || <span className="contact-value">{text}</span>}
+  </a>
+);
 
 export default ContactForm;

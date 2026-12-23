@@ -1,46 +1,27 @@
-import React from 'react'
-import './Nav.css'
+import React from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
+import ScrollToHashElement from './ScrollToHashElement.tsx';
+import './Nav.css';
 
-
-import { Outlet, Link } from "react-router-dom";
-
-function Nav({title}){
-    return(
-        <>
-        <div className='nav-wrap'>
-            <div className='nav-container'>
-                
-                <div className='nav-list-l'>
-                    <ul>
-                        <li className='skill-margin'>
-                            
-                            <Link to="/resume">RESUME</Link>
-                        </li>
-                        <li>
-                            <Link to="/work">WORK EXPIRIENCE</Link>
-                        </li>
-                    </ul>
-                </div>
-                <div className='nav-title'>
-                    <Link to="/">{title}</Link>
-                </div>
-                <div className='nav-list-r'>
-                    <ul>
-                        <li>
-                            <Link to="/projects">PROJECTS</Link>
-                        </li>
-                        <li>
-                            <Link to="/contact">CONTACT</Link>
-                        </li>
-                    </ul>
-                </div>
-                
-            </div>
+function Nav({ title }) {
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <nav className="nav-container" aria-label="Main">
+        <div className="nav-links">
+          <NavLink to="/resume">Resume</NavLink>
+          <NavLink to="/work">Work Experience</NavLink>
         </div>
-        <Outlet/>
-        </>
-        
-        
-    )
+        <NavLink className="nav-title" to="/">{title}</NavLink>
+        <div className="nav-links">
+          <NavLink to="/contact">Contact</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
+        </div>
+      </nav>
+      <ScrollToHashElement />
+      <Outlet />
+    </>
+  );
 }
-export default Nav
+
+export default Nav;

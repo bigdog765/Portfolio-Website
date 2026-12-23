@@ -1,163 +1,198 @@
-import React, {useEffect, useRef} from "react";
-import * as THREE from "three";
+import React, { useEffect, useId, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const loader = new GLTFLoader();
 
-const RenderModel = ({modelPaths, width=window.innerWidth, height=window.innerHeight, scale=1, orbit=true}) => {
-  const mountRef = useRef(null);
-  const models: any = useRef([]); // Store loaded models
-  const scrollOffset = useRef(0);
+type ModelProps = {
+  modelPaths: string[];
+  label?: string;
+  contactPanel?: React.RefObject<HTMLDivElement>;
+};
 
-  const offsetPositions = [
-    {
-      x: -3,
-      y: 1,
-      z: 0,
-      scale: 1.2
-    },
-    {
-      x: 3,
-      y: 1,
-      z: 0,
-      scale: .7
-    },
-    {
-      x: -3.8,
-      y: -1,
-      z: 0,
-      scale: 1.2
-    },
-    {
-      x: 2.5,
-      y: -1,
-      z: 0,
-      scale: 2.4
-    }
-  ]
+// The assets have different origins and units. Normalize before positioning them.
+function centerModel(model: THREE.Object3D) {
+  const bounds = new THREE.Box3().setFromObject(model, true);
+  const size = bounds.getSize(new THREE.Vector3());
+  model.position.sub(bounds.getCenter(new THREE.Vector3()));
+  const centered = new THREE.Group();
+  centered.add(model);
+  centered.scale.setScalar(1 / Math.max(size.x, size.y, size.z));
+  return new THREE.Group().add(centered);
+}
+
+function disposeModel(model: THREE.Object3D) {
+  model.traverse(child => {
+    if (!(child instanceof THREE.Mesh)) return;
+    child.geometry.dispose();
+    const materials = Array.isArray(child.material) ? child.material : [child.material];
+    materials.forEach(material => {
+      Object.values(material).forEach(value => {
+        if (value instanceof THREE.Texture) value.dispose();
+      });
+      material.dispose();
+    });
+  });
+}
+
+function RenderModel({ modelPaths, label, contactPanel }: ModelProps) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const instructions = useId();
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount || unavailable) return;
+
+    const panel = contactPanel?.current;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', { antialias: true });
+    if (!context) {
+      setUnavailable(true);
+      return;
+    }
+
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer();
+    // Keep the full-width icon row free of perspective distortion near its edges.
+    const camera = panel
+      ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 2000)
+      : new THREE.PerspectiveCamera(50, 1, 0.01, 100);
+    camera.position.z = panel ? 1000 : 3.5;
+    const renderer = new THREE.WebGLRenderer({ canvas, context });
+    renderer.setClearColor(panel ? '#66ccaa' : '#414a4c');
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    mount.appendChild(canvas);
 
-    renderer.setSize(width, height);
-    
-    
-    mountRef.current.appendChild(renderer.domElement);
-    if(orbit) {
-      renderer.setClearColor("#414a4c", 1);
-      setOrbit(camera, renderer);
-    }
-    else{
-      renderer.setClearColor("#66CCAA", 1);
-      window.addEventListener("scroll", handleScroll);
-    }
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(0, 5, 5);
+    scene.add(light, new THREE.AmbientLight(0x404040, 30));
 
-    setLighting();
-    let i = 0
-    
-    modelPaths.forEach(modelPath => {
-      loader.load(modelPath, function (gltf) {
-        const model = gltf.scene
-        models.current.push(model);
-        scene.add(model);
-  
-        setPivot(model);
-        
-        if(orbit){
-          model.scale.set(2, 2, 2);
-          model.position.set(0, -10, -5);
-        }
-        else{
-          const {x, y, z, scale} = offsetPositions[i]
-          model.scale.set(scale, scale, scale);
-          model.position.set(x, y, z);
-        }
-        
-        camera.position.z = 3.5;
-        i++
-      }, undefined, function (error) {
-        console.error(error);
-      });
-    })
-    console.log(models.current.length)
-    renderer.setAnimationLoop( animate );
-    
-    function setLighting(){
-      const light = new THREE.AmbientLight( 0x404040, 30 ); // soft white light
-      // White directional light at half intensity shining from the top.
-      const directionalLight = new THREE.DirectionalLight( 0xffffff, 2 );
-      directionalLight.position.set(0, 5, 5);
-      
-      scene.add( directionalLight );
-      scene.add( light );
-    }
-    function setPivot(model: any) {
-      const pivot = new THREE.Object3D(); // Create a pivot point at 0,0,0
-      scene.add(pivot);
-      pivot.add(model); // Will rotate the model around the pivot
+    const models: THREE.Group[] = [];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let disposed = false;
+    const render = () => renderer.render(scene, camera);
+    const controls = panel ? null : new OrbitControls(camera, canvas);
+
+    function handleKey(event: KeyboardEvent) {
+      if (!controls || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'Home') {
+        controls.reset();
+      } else if (['+', '=', '-'].includes(event.key)) {
+        const zoom = event.key === '-' ? 1.1 : 1 / 1.1;
+        camera.position.sub(controls.target).multiplyScalar(zoom).add(controls.target);
+        controls.update();
+      } else {
+        return;
+      }
+      event.preventDefault();
     }
 
-    let time = 0; // Define a time variable outside of the animate function
+    if (controls) {
+      canvas.tabIndex = 0;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', label || 'Interactive 3D model');
+      canvas.setAttribute('aria-describedby', instructions);
+      controls.zoomSpeed = 1.2;
+      controls.keyRotateSpeed = 8;
+      // Allow vertical swipes to continue down the project list on touch screens.
+      canvas.style.touchAction = 'pan-y';
+      controls.listenToKeyEvents(canvas);
+      controls.addEventListener('change', render);
+      canvas.addEventListener('keydown', handleKey);
+    }
 
-    function animate() {
-      if (!orbit) {
-        models.current.forEach((model, index) => {
-          const initialPosition = offsetPositions[index]
-          time = animateIconModels(time, model, initialPosition, scrollOffset);
+    // Keep the icons in the free space beside the links, or in one row below them.
+    const resize = () => {
+      const { clientWidth: width, clientHeight: height } = mount;
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      if (camera instanceof THREE.PerspectiveCamera) {
+        camera.aspect = width / height;
+      } else if (panel) {
+        camera.left = -width / 2;
+        camera.right = width / 2;
+        camera.top = height / 2;
+        camera.bottom = -height / 2;
+        const below = mount.getBoundingClientRect().top >= panel.getBoundingClientRect().bottom;
+        const space = below ? width / modelPaths.length : (width - panel.clientWidth) / 2;
+        const iconSize = Math.min(space * 0.7, height * (below ? 0.72 : 0.23));
+        models.forEach((model, index) => {
+          const side = index % 2 === 0 ? -1 : 1;
+          const x = below ? (index + 0.5) * space - width / 2 : side * (width - space) / 2;
+          const y = below ? 0 : (index < 2 ? 1 : -1) * height / 4;
+          model.scale.setScalar(iconSize);
+          model.position.set(x, y, 0);
         });
       }
-      renderer.render(scene, camera);
-    }
-    function handleScroll() {
-      scrollOffset.current = window.scrollY;
-    }
-
-    function setOrbit(camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer) {
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.update(); // Required for damping
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.05;
-      controls.zoomSpeed = 1.2;
-    }
-    
-    return () => {
-      if( mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
-        renderer.dispose();
-      }
+      camera.updateProjectionMatrix();
+      render();
     };
-  }, []);
 
+    function animate(time: number) {
+      const phase = time / 3750 + window.scrollY * 0.005;
+      models.forEach(model => {
+        model.rotation.set(0.45 * Math.sin(phase), 0.45 * Math.cos(phase), 0);
+      });
+      render();
+    }
 
-  function animateIconModels(time: number, model: any, initialPosition: any, scrollOffset: React.MutableRefObject<number>) {
-    time += 0.01 / 9; // Increment time for a continuous loop
-    const amplitude = 0.45; // Amplitude in radians (~2.9°), adjust as needed
-    // Oscillate rotation:
-    // rotation.x will make the model nod up and down,
-    // rotation.y will gently tilt it left and right.
-    model.rotation.x = amplitude * Math.sin(time);
-    model.rotation.y = amplitude * Math.cos(time);
-  
-    // Also update position based on scroll offset.
-    // Here we move the model to the right (increasing x)
-    // and downward (decreasing y) as the page scrolls.
-    const scrollFactorX = 0.002; // adjust sensitivity as needed
-    const scrollFactorY = 0.007
-    model.position.x = initialPosition.x + scrollOffset.current * scrollFactorX;
-    model.position.y = initialPosition.y - scrollOffset.current * scrollFactorY;
-    return time
+    function updateMotion() {
+      renderer.setAnimationLoop(motion.matches ? null : animate);
+    }
+
+    if (panel) {
+      motion.addEventListener('change', updateMotion);
+      updateMotion();
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(mount);
+    if (panel) observer.observe(panel);
+    resize();
+
+    modelPaths.forEach((path, index) => {
+      loader.load(path, ({ scene: model }) => {
+        if (disposed) {
+          disposeModel(model);
+          return;
+        }
+        const centered = centerModel(model);
+        if (!panel) centered.scale.setScalar(2.7);
+        models[index] = centered;
+        scene.add(centered);
+        resize();
+      }, undefined, () => {
+        if (!disposed && !panel) setUnavailable(true);
+      });
+    });
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      motion.removeEventListener('change', updateMotion);
+      renderer.setAnimationLoop(null);
+      canvas.removeEventListener('keydown', handleKey);
+      controls?.dispose();
+      disposeModel(scene);
+      renderer.dispose();
+      canvas.remove();
+    };
+  }, [modelPaths, label, contactPanel, instructions, unavailable]);
+
+  if (unavailable) {
+    return label ? <p className="model-fallback">{label} is unavailable.</p> : null;
   }
 
-  return <div ref={mountRef} />;    
-};
-  
+  return (
+    <div className="model-viewer" ref={mountRef}>
+      {!contactPanel && (
+        <span className="visually-hidden" id={instructions}>
+          Drag to rotate, or use Shift and arrow keys. Arrow keys pan.
+          Plus and minus zoom. Home resets the view.
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default RenderModel;
-
-
-
-
-
-

@@ -1,21 +1,23 @@
-// ScrollToHashElement.jsx
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 const ScrollToHashElement = () => {
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
+  const navigation = useNavigationType();
 
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        // Give time for the page to render before scrolling
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }, 0);
-      }
+    // Keep links to the original software section working.
+    const id = hash === '#sfw-section' ? 'software-section' : hash.slice(1);
+    const section = id && document.getElementById(id);
+    if (section) {
+      section.focus({ preventScroll: true });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({ behavior: reducedMotion || navigation === 'POP' ? 'auto' : 'smooth' });
+    } else if (navigation !== 'POP') {
+      document.getElementById('main')?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
-  }, [hash]);
+  }, [hash, pathname, navigation]);
 
   return null;
 };

@@ -1,0 +1,65 @@
+@use 'sass:math';
+
+.stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.stars span {
+  position: absolute;
+  left: var(--start);
+  top: 0;
+  width: var(--tail);
+  height: 2px;
+  color: #00e660;
+  background: linear-gradient(45deg, currentColor, transparent);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 0;
+  animation: fall var(--duration) var(--delay) linear infinite;
+
+  @for $i from 1 through 50 {
+    &:nth-child(#{$i}) {
+      --tail: #{(5 + math.random() * 2.5) * 1em};
+      --start: calc(#{math.random() * 100vw} + #{math.random() * 100vh});
+      --duration: #{(6 + math.random() * 6) * 1s};
+      --delay: #{math.random() * 10s};
+    }
+  }
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: -8%;
+    width: 16%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, currentColor, transparent);
+    animation: blink 2s linear infinite;
+  }
+
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(-45deg); }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(50vh, -50vh) rotate(-45deg);
+    opacity: 1;
+  }
+  55% { opacity: 1; }
+  100% {
+    transform: translate(-110vh, 110vh) rotate(-45deg) scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars { display: none; }
+}

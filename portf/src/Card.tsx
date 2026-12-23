@@ -1,34 +1,24 @@
-import React from 'react'
-import './Card.css'
-import RenderModel from './RenderModel.tsx'
-import { Link } from 'react-router-dom'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import './Card.css';
 
+type CardProps = {
+  title: string;
+  imgUrl: string;
+  body: string;
+  scrollTo: string;
+};
 
-function Card({title, imgUrl, body, scrollTo}: {title:string,imgUrl:string,body:string, scrollTo: string}){
-    
-    return(
-        <div className='card-parent'>
-            
-                <div className='card-container'>
-                    <Link to={`/projects#${scrollTo}`}>
-                        <div className='img-container'>
-                            
-                            <img src={imgUrl} className='imgcss' alt=''></img>
-                        </div>
-                        <div className='card-content'>
-                            <div className='card-title'>
-                                <h3>{title}</h3>
-                            </div>
-                            <div className='card-body'>
-                                <p>{body}</p>
-                            </div>
-                        </div>
-                    </Link>
-                </div>
-            
-        </div>
-        
-        
-    )
+function Card({ title, imgUrl, body, scrollTo }: CardProps) {
+  return (
+    <Link className="card-container" to={`/projects#${scrollTo}`} aria-labelledby={scrollTo}>
+      <img src={imgUrl} width="1024" height="1024" alt="" />
+      <div className="card-content">
+        <h2 id={scrollTo}>{title}</h2>
+        <p>{body}</p>
+      </div>
+    </Link>
+  );
 }
-export default Card
+
+export default Card;

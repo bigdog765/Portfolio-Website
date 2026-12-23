@@ -1,32 +1,31 @@
-import React from "react";
+import React from 'react';
 import './ProjectForm.css';
-import RenderModel from '../RenderModel.tsx'; // Adjust the path as needed
+import RenderModel from '../RenderModel.tsx';
 
-function ProjectForm({title, imgUrl, subtitle, desc, link, switchDirection=false, biggerText=false}) {
-  const isModel = imgUrl.includes('.glb')
-    return(
-      
-      <div className={`projectform ${switchDirection ? 'reverse' : ''}`}>
-        <div className="title-picture">
-          <div className="title">{title}</div>
-          <div className="subtitle">{subtitle}</div>
-          <div className="picture">
-            {isModel ? <RenderModel modelPaths={[imgUrl]} height={500} width={500} scale={0.5} yOffset={-2.25} /> :
-            <img src={imgUrl} className='imgcss' alt=''></img>}
-          </div>
-          
-        </div>
-        <div className="project-body">
-          <div className="project-link">
-            <a href={link} target="_blank" rel="noopener noreferrer">
-            {link}</a>
-          </div>
-          <br></br>
-          <div className={`project-desc ${biggerText ? 'bigger': ''}`}>{desc}</div>
-          
+function ProjectForm({ title, imgUrl, alt, subtitle, desc, link, switchDirection, heading: Heading = 'h3' }) {
+  return (
+    <article className={switchDirection ? 'projectform reverse' : 'projectform'}>
+      <div className="project-media">
+        <Heading>{title}</Heading>
+        {subtitle && <p className="project-subtitle">{subtitle}</p>}
+        <div className="project-picture">
+          {imgUrl.endsWith('.glb') ? (
+            <RenderModel modelPaths={[imgUrl]} label={alt} />
+          ) : (
+            <img src={imgUrl} alt={alt} loading="lazy" />
+          )}
         </div>
       </div>
-    )
-  };
-  
-  export default ProjectForm;
+      <div className="project-body">
+        {link && (
+          <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${title} – ${link}`}>
+            {link}
+          </a>
+        )}
+        <p>{desc}</p>
+      </div>
+    </article>
+  );
+}
+
+export default ProjectForm;

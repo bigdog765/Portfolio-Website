@@ -1,52 +1,34 @@
-.card-parent{
-    display: flex; /* Use flexbox for card parent */
-    justify-content: center; /* Center card horizontally */
-}
-
 .card-container {
-  width: 100%; /* Card takes full width of parent */
-  max-width: 50vh; /* Limit card width */
   overflow: hidden;
-  transition: transform 0.2s ease-in-out; /* Smooth transition for hover */
-  margin: 1.5rem; /* Use rem for margin */
   background-color: hsl(89deg 18% 74%);
-  border-radius: 16px;
-  box-shadow: var(--shadow-elevation-high);
-  display: flex; /* Enable flexbox for card content */
-  flex-direction: column; /* Stack image and text vertically */
-}
-
-.card-container:hover {
-  transform: scale(1.02);
-}
-
-.imgcss {
-  width: 100%; /* Image takes full width of card */
-  height: auto; /* Maintain aspect ratio */
-  border-radius: 16px 16px 0 0; /* Rounded corners on top only */
-  display: block; /* Prevent extra space below image */
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 20%), 0.75rem 1.75rem 3rem rgb(0 0 0 / 28%);
+  color: #333;
+  text-decoration: none;
+  text-align: center;
 }
 
 .card-content {
-  padding: 1.5rem; /* Use rem for padding */
-  display: flex;
-  flex-direction: column; /* Stack title and body vertically */
+  padding: clamp(1.125rem, 2.5vw, 1.5rem);
 }
 
-.card-title {
-  margin-bottom: 0.75rem; /* Spacing below title */
+.card-content h2 {
+  font-size: clamp(1.25rem, 2vw, 1.4rem);
+  margin-bottom: 0.625rem;
 }
 
-h3 {
-  margin: 0;
-  font-size: 1.2rem; /* Use rem for title font size */
-  font-weight: bold; /* Make title bold */
-  color: #333; /* Darker color for title */
+.card-content p {
+  color: #414a4c;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-p {
-  margin: 0;
-  font-size: 1rem; /* Use rem for paragraph font size */
-  color: #555; /* Slightly lighter color for body text */
-  line-height: 1.4; /* Improve readability with line height */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-container {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .card-container:hover {
+    transform: scale(1.02);
+  }
 }
