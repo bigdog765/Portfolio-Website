@@ -60,7 +60,8 @@ function RenderModel({ modelPaths, label, contactPanel }: ModelProps) {
       : new THREE.PerspectiveCamera(50, 1, 0.01, 100);
     camera.position.z = panel ? 1000 : 3.5;
     const renderer = new THREE.WebGLRenderer({ canvas, context });
-    renderer.setClearColor(panel ? '#66ccaa' : '#414a4c');
+    // Let the Contact page's background show through behind the icons.
+    renderer.setClearColor('#414a4c', panel ? 0 : 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(canvas);
 

@@ -8,7 +8,8 @@
   gap: var(--page-spacing);
   padding: var(--page-spacing) var(--gutter);
   padding-bottom: max(var(--page-spacing), 8svh);
-  background-color: #66ccaa;
+  background-color: #5fcc92;
+  background-image: url('../assets/topography.svg'), var(--page-gradient);
   color: #333;
 }
 
@@ -22,6 +23,7 @@
 
 .contact-content h1 {
   text-align: center;
+  color: #14212e;
   font-size: clamp(2rem, 5vw, 2.5rem);
   font-weight: 600;
   margin-bottom: 0.25em;
