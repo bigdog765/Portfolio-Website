@@ -99,7 +99,7 @@ const WorkExperience = () => (
               I build the tools GM teams use to follow each rollout and investigate failed updates.
             </p>
           </div>
-          <img className="gm-logo" src={gmLogo} width="1280" height="720" alt="" />
+          <img className="gm-logo" src={gmLogo} width="512" height="512" alt="" />
         </header>
         <WorkCards items={gmWork} />
       </section>

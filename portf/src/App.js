@@ -3,10 +3,12 @@ import './App.css';
 import Card from './Card.tsx';
 import software from './assets/software.png';
 import graphics from './assets/graphics.png';
+import gmLogo from './assets/GM-logo.png';
 import wayneLogo from './assets/wayne-logo.png';
 import database from './assets/db-icon.png';
 import versaLogo from './assets/versapng.webp';
 import { GitHub, LinkedIn } from './IconInstances.tsx';
+import { generalMotors, versaIntern, versaLead } from './pages/employment.ts';
 
 export default function MyApp() {
   return (
@@ -17,13 +19,13 @@ export default function MyApp() {
           <Card
             title="Software Development"
             imgUrl={software}
-            body="Work that shows off the talent of my programming skills containing applications, scripts and more."
+            body="Explore my software projects, from an AI recipe generator to a Raspberry Pi display for stargazing."
             scrollTo="software-section"
           />
           <Card
             title="Creative Work"
             imgUrl={graphics}
-            body="An assortment of artistic creations across different forms and styles, including environmental design, modeling 3D objects and rendering work."
+            body="Browse my game environments, 3D models made in Blender and a procedural mesh generator for Unity."
             scrollTo="creative-section"
           />
         </div>
@@ -32,29 +34,37 @@ export default function MyApp() {
           <h2 className="page-title">About Me</h2>
           <div className="about-row">
             <p>
-              Greetings! My name is <b>Aidan Van Gessel</b>, and I am a Computer Science graduate from <b>Wayne State University</b>.
-              I am deeply passionate about the art of developing unique and innovative software programs. As a <b>level-headed worker</b>,
-              I am constantly seeking opportunities to enhance my personal and career skills.
-              My programming skills are primarily focused on object-oriented languages such as <b>C++</b> and <b>Java</b>.
-              Additionally, I am experienced in working with Python, SQL, JavaScript, and HTML, allowing me to take on a wide range of
-              programming tasks with confidence.
+              Hi, I’m <strong>Aidan Van Gessel</strong>, an <strong>{generalMotors.title} at {generalMotors.company}</strong>.
+              I build data pipelines in SQL and Databricks to track over-the-air app updates across GM vehicles.
+              My Power BI reports help teams spot spikes in installation failures and see which model years are affected.
             </p>
-            <img src={wayneLogo} width="1200" height="1097" alt="" />
+            <img className="gm-logo" src={gmLogo} width="512" height="512" alt="" />
+          </div>
+          <div className="about-row about-row--image-left">
+            <img className="versa-logo" src={versaLogo} width="395" height="46" alt="" />
+            <p>
+              Before joining GM, I worked at <strong>{versaLead.company}</strong>, where I went
+              from {versaIntern.title} to <strong>{versaLead.title}</strong>. I built cloud services for the
+              Versa Board, a smart cutting board, and its mobile app. I also used Python and PostgreSQL
+              to prepare USDA nutrition data for an AI recipe generator.
+            </p>
           </div>
           <div className="about-row">
             <p>
-              Now working as <b>Head Data Engineer at Versaware</b>, a nutritional intelligence-based startup.
-              Proficient in <b>backend frameworks and data pipeline architecture</b>, including emerging technologies like RAG-based data, vector databases, and machine learning principles.
-              Hands-on experience with the <b>Qt for MCU </b>developer environment, organizing the data architecture of an embedded device from the low-level up to the cloud.
+              I earned my bachelor’s degree in computer science at <strong>Wayne State University</strong>.
+              For our senior project, my classmates and I built Mica, an interactive doll.
+              I wrote the software that helped Mica recognize objects on camera.
+              It was my first time running an AI model locally.
             </p>
-            <img className="versa-logo" src={versaLogo} width="395" height="46" alt="" />
+            <img src={wayneLogo} width="1200" height="1097" alt="" />
           </div>
-          <div className="about-row about-projects">
+          <div className="about-row about-row--image-left">
             <img src={database} width="450" height="450" alt="" />
             <div>
               <p>
-                Throughout my academic and professional career, I have developed a diverse skill set that has allowed me to take on a wide range of professional projects.
-                I have worked on everything from <b>game development</b> to <b>RESTful web services</b> to <b>database management</b>, and each project has challenged me to grow both personally and professionally.
+                Outside of work, I like building tools for my hobbies. I made a <strong>Raspberry Pi</strong> display
+                for my telescope so I can check cloud cover and see which planets are visible at night.
+                I also design <strong>game environments</strong> and build 3D models in Blender.
               </p>
               <Link to="/projects" className="see-projects">See Projects <span aria-hidden="true">&gt;</span></Link>
             </div>

@@ -45,11 +45,8 @@
   justify-self: end;
 }
 
-.gm-logo {
+.work-intro .gm-logo {
   width: clamp(7rem, 12vw, 10rem);
-  /* Exclude the PNG's transparent side margins from the alignment. */
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 
 .work-intro a {

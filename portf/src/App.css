@@ -31,10 +31,10 @@
 }
 
 .about-row + .about-row {
-  margin-top: var(--page-spacing);
+  margin-top: calc(var(--page-spacing) + 1rem);
 }
 
-.about-projects {
+.about-row--image-left {
   grid-template-columns: 26% minmax(0, 1fr);
 }
 
@@ -91,10 +91,11 @@
 
   .about-row {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .about-row img {
+    grid-row: 1;
     width: min(40%, 9rem);
   }
 
