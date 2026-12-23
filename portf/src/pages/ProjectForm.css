@@ -28,6 +28,10 @@
   overflow-wrap: anywhere;
 }
 
+.project-subtitle, .project-body a {
+  font-family: var(--font-ui);
+}
+
 .project-subtitle {
   font-weight: 600;
   margin-top: 0.5rem;
@@ -67,6 +71,7 @@
   color: #00468c;
   font-size: 1rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 

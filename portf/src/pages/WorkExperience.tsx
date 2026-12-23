@@ -1,6 +1,7 @@
 import React from 'react';
 import ProjectForm from './ProjectForm.js';
 import Stars from '../Stars';
+import gmLogo from '../assets/GM-logo.png';
 import versaLogo from '../assets/versapng.webp';
 import { generalMotors, versaIntern, versaLead } from './employment.ts';
 import './WorkExperience.scss';
@@ -89,19 +90,22 @@ const WorkExperience = () => (
       <h1 className="visually-hidden">Work Experience</h1>
       <section aria-labelledby="gm-title">
         <header className="work-intro">
-          <h2 className="page-title" id="gm-title">{generalMotors.company}</h2>
-          <p className="work-role">{generalMotors.title}</p>
-          <p>{generalMotors.dates} · {generalMotors.location}</p>
-          <p className="work-summary">
-            I analyze how vehicle apps move from certification to over-the-air (OTA) installation.
-            I build the tools GM teams use to follow each rollout and investigate failed updates.
-          </p>
+          <div>
+            <h2 className="page-title" id="gm-title">{generalMotors.company}</h2>
+            <p className="work-role">{generalMotors.title}</p>
+            <p>{generalMotors.dates} · {generalMotors.location}</p>
+            <p className="work-summary">
+              I analyze how vehicle apps move from certification to over-the-air (OTA) installation.
+              I build the tools GM teams use to follow each rollout and investigate failed updates.
+            </p>
+          </div>
+          <img className="gm-logo" src={gmLogo} width="1280" height="720" alt="" />
         </header>
         <WorkCards items={gmWork} />
       </section>
 
       <section aria-labelledby="versa-title">
-        <header className="work-intro versa-intro">
+        <header className="work-intro">
           <div>
             <h2 className="page-title" id="versa-title">{versaLead.company}</h2>
             <p className="work-role">{versaLead.title}</p>

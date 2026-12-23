@@ -19,7 +19,6 @@
 }
 
 .about .page-title {
-  font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
 }
@@ -49,6 +48,7 @@
 }
 
 .see-projects {
+  font-family: var(--font-ui);
   display: inline-block;
   padding-block: 0.5rem;
   font-weight: bold;
@@ -59,6 +59,7 @@
 }
 
 .bottom-nav {
+  font-family: var(--font-ui);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

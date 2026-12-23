@@ -24,6 +24,10 @@
   font-size: clamp(1.875rem, 5vw, 2.5rem);
 }
 
+.resume-contact, .resume-job-details, .resume dt {
+  font-family: var(--font-ui);
+}
+
 .resume-contact {
   display: flex;
   flex-wrap: wrap;

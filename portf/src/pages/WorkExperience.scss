@@ -11,15 +11,24 @@
 }
 
 .work-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-items: center;
+  gap: var(--page-spacing);
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   color: white;
   font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
 }
 
 .work-role {
+  font-family: var(--font-heading);
   margin-top: 0.5rem;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 600;
+}
+
+.work-role + p, .work-intro a {
+  font-family: var(--font-ui);
 }
 
 .work-summary {
@@ -32,21 +41,25 @@
   object-fit: cover;
 }
 
-.versa-intro {
-  display: grid;
-  grid-template-columns: 1fr 30%;
-  align-items: center;
-  gap: var(--page-spacing);
+.work-intro img {
+  justify-self: end;
 }
 
-.versa-intro a {
+.gm-logo {
+  width: clamp(7rem, 12vw, 10rem);
+  /* Exclude the PNG's transparent side margins from the alignment. */
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.work-intro a {
   display: inline-block;
   margin-top: 0.75rem;
   padding-block: 0.25rem;
   font-weight: 600;
 }
 
-.versa-intro a:hover {
+.work-intro a:hover {
   text-decoration-thickness: 0.15em;
 }
 
@@ -55,13 +68,13 @@
 }
 
 @media (max-width: 48rem) {
-  .versa-intro {
+  .work-intro {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .versa-intro img {
+  .work-intro img {
     justify-self: center;
-    width: min(75%, 18rem);
+    max-width: min(75%, 18rem);
   }
 }
 
